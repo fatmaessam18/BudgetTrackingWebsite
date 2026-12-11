@@ -1,12 +1,14 @@
 
+<!-- ACTIVE BALANCE -->
 <div class="balance-card">
+
   <div class="balance-header">
     <span>ACTIVE BALANCE</span>
     <span class="wallet-icon">💰</span>
   </div>
 
   <h1>
-    {{ activeBalance | currency:'EGP ' }}
+    {{ activeBalance | currency:'EGP':'symbol':'1.0-0' }}
   </h1>
 
   <p class="balance-description">
@@ -14,30 +16,34 @@
   </p>
 
   <div class="balance-actions">
-    <button class="expense-btn">
-      + Add Expense
-    </button>
-
-    <button class="income-btn">
-      + Add Income
-    </button>
+    <button class="expense-btn">+ Add Expense</button>
+    <button class="income-btn">+ Add Income</button>
   </div>
+
 </div>
+
+
+<!-- MONTHLY BUDGET -->
 <div class="budget-card">
+
   <div class="budget-header">
     <h3>Monthly Budget</h3>
     <span>THIS MONTH</span>
   </div>
 
-  <h2>{{ monthlyBudget | currency:'EGP':'symbol':'1.0-0' }}</h2>
+  <h2>
+    {{ monthlyBudget | currency:'EGP':'symbol':'1.0-0' }}
+  </h2>
 
   <div class="budget-details">
     <span>
-      Spent: {{ totalSpent | currency:'EGP':'symbol':'1.0-0' }}
+      Spent:
+      {{ totalSpent | currency:'EGP':'symbol':'1.0-0' }}
     </span>
 
     <span>
-      Remaining: {{ remainingBudget | currency:'EGP':'symbol':'1.0-0' }}
+      Remaining:
+      {{ remainingBudget | currency:'EGP':'symbol':'1.0-0' }}
     </span>
   </div>
 
@@ -49,38 +55,151 @@
   </div>
 
   <p>{{ budgetPercentage | number:'1.0-0' }}% of your budget used</p>
+
 </div>
+
+
+<!-- SPENDING CATEGORIES -->
 <div class="categories-card">
+
   <h3>Spending Categories</h3>
-  <p class="categories-subtitle">Where your money goes</p>
+
+  <p class="card-subtitle">
+    Where your money goes
+  </p>
 
   <div class="chart-container">
     <canvas #spendingChart></canvas>
   </div>
 
   <div class="category-list">
-    <div class="category-item" *ngFor="let category of spendingCategories">
+
+    <div
+      class="category-item"
+      *ngFor="let category of spendingCategories">
 
       <div class="category-info">
+
         <span
           class="category-dot"
           [style.background]="category.color">
         </span>
 
         <span>{{ category.name }}</span>
+
       </div>
 
       <strong>
-        {{ category.amount | currency:'EGP ':'symbol':'1.0-0' }}
+        {{ category.amount | currency:'EGP':'symbol':'1.0-0' }}
       </strong>
 
     </div>
+
   </div>
 
   <div class="category-total">
     <span>Total Spending</span>
+
     <strong>
-      {{ totalCategorySpending | currency:'EGP ':'symbol':'1.0-0' }}
+      {{ totalCategorySpending | currency:'EGP':'symbol':'1.0-0' }}
     </strong>
   </div>
+
+</div>
+
+
+<!-- INCOME SOURCES -->
+<div class="income-card">
+
+  <h3>Income Sources</h3>
+
+  <p class="card-subtitle">
+    Where your money comes from
+  </p>
+
+  <div
+    class="income-item"
+    *ngFor="let source of incomeSources">
+
+    <div class="income-info">
+
+      <strong>{{ source.name }}</strong>
+
+      <span>
+        {{ source.amount | currency:'EGP':'symbol':'1.0-0' }}
+      </span>
+
+    </div>
+
+    <div class="income-progress-track">
+
+      <div
+        class="income-progress-fill"
+        [style.width.%]="source.percentage">
+      </div>
+
+    </div>
+
+    <p>{{ source.percentage }}% of total income</p>
+
+  </div>
+
+</div>
+
+
+<!-- RECENT TRANSACTIONS -->
+<div class="transactions-card">
+
+  <div class="transactions-header">
+
+    <div>
+      <h3>Recent Transactions</h3>
+
+      <p class="card-subtitle">
+        Your latest financial activities
+      </p>
+    </div>
+
+    <span class="view-all">Recent Activity</span>
+
+  </div>
+
+  <div class="transaction-list">
+
+    <div
+      class="transaction-item"
+      *ngFor="let transaction of recentTransactions">
+
+      <div class="transaction-icon">
+
+        <span *ngIf="transaction.type === 'Income'">↙</span>
+
+        <span *ngIf="transaction.type === 'Expense'">↗</span>
+
+      </div>
+
+      <div class="transaction-info">
+
+        <strong>{{ transaction.title }}</strong>
+
+        <span>
+          {{ transaction.category }} · {{ transaction.date }}
+        </span>
+
+      </div>
+
+      <strong
+        class="transaction-amount"
+        [class.income]="transaction.type === 'Income'"
+        [class.expense]="transaction.type === 'Expense'">
+
+        {{ transaction.type === 'Income' ? '+' : '-' }}
+        {{ transaction.amount | currency:'EGP':'symbol':'1.0-0' }}
+
+      </strong>
+
+    </div>
+
+  </div>
+
 </div>
