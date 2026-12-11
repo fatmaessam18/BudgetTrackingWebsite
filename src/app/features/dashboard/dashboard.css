@@ -1,304 +1,388 @@
 
-/* =================================
-   DASHBOARD COLOR PALETTE
-================================= */
 
 :host {
-  --primary: #315B46;
-  --beige: #F3EFE7;
-  --sage: #DCE8D5;
-  --burgundy: #783F50;
-  --muted-rose: #E8D9DC;
-  --text-main: #4A403A;
-  --text-muted: #82796D;
-  --border-color: #E4DBCF;
-
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  grid-template-rows: minmax(260px, 0.9fr) minmax(320px, 1.1fr);
+  gap: 20px;
   padding: 24px;
   box-sizing: border-box;
-  background: #FAF8F4;
-  color: var(--text-main);
+  min-height: 100vh;
+  align-content: stretch;
+  background: #F4F1E8;
+  font-family: Arial, sans-serif;
 }
 
-/* =================================
-   SHARED CARD STYLE
-================================= */
-
+/* SHARED CARD STYLE */
 .balance-card,
 .budget-card,
-.categories-card {
-  width: 100%;
-  min-width: 0;
+.categories-card,
+.income-card,
+.transactions-card {
   box-sizing: border-box;
-  padding: 26px;
   border-radius: 20px;
-  border: 1px solid rgba(74, 64, 58, 0.06);
-  box-shadow: 0 4px 16px rgba(55, 45, 35, 0.04);
+  padding: 22px;
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(53, 77, 61, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .balance-card:hover,
 .budget-card:hover,
-.categories-card:hover {
+.categories-card:hover,
+.income-card:hover,
+.transactions-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(55, 45, 35, 0.08);
+  box-shadow: 0 7px 18px rgba(53, 77, 61, 0.12);
 }
 
-/* =================================
-   ACTIVE BALANCE
-================================= */
-
+/* ACTIVE BALANCE */
 .balance-card {
-  grid-column: 1 / -1;
-  background: var(--beige);
-  color: var(--text-main);
-  min-height: 240px;
+  grid-column: span 2;
+  background: #354D3D;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .balance-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: var(--text-muted);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
+  letter-spacing: 1px;
+  color: #DCE8D5;
 }
 
 .wallet-icon {
-  font-size: 24px;
+  font-size: 26px;
 }
 
 .balance-card h1 {
-  font-size: 38px;
+  font-size: 42px;
+  margin: 12px 0 5px;
   font-weight: 700;
-  margin: 24px 0 8px;
-  color: var(--primary);
 }
 
 .balance-description {
-  color: var(--text-muted);
-  font-size: 14px;
+  font-size: 13px;
+  color: #DCE8D5;
   margin: 0;
 }
 
 .balance-actions {
   display: flex;
   gap: 12px;
-  margin-top: 24px;
-  flex-wrap: wrap;
+  margin-top: 16px;
 }
 
 .balance-actions button {
-  padding: 12px 22px;
   border: none;
   border-radius: 10px;
-  cursor: pointer;
-  font-weight: 600;
+  padding: 11px 22px;
   font-size: 13px;
-  transition: 0.2s ease;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.balance-actions button:hover {
+  opacity: 0.85;
 }
 
 .expense-btn {
-  background: var(--primary);
-  color: white;
-}
-
-.expense-btn:hover {
-  background: #244735;
+  background: #D8B77A;
+  color: #354D3D;
 }
 
 .income-btn {
-  background: #E9DFD2;
-  color: var(--text-main);
+  background: #A9C4A7;
+  color: #354D3D;
 }
 
-.income-btn:hover {
-  background: #DED0BF;
-}
-
-/* =================================
-   MONTHLY BUDGET / SAVINGS
-================================= */
-
+/* MONTHLY BUDGET */
 .budget-card {
-  background: var(--sage);
-  color: var(--text-main);
-  min-height: 300px;
+  background: #E2EBDD;
+  color: #354D3D;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .budget-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .budget-header h3 {
+  font-size: 18px;
   margin: 0;
-  font-size: 19px;
-  font-weight: 700;
 }
 
 .budget-header span {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  color: var(--primary);
+  font-size: 10px;
+  color: #687C69;
 }
 
 .budget-card h2 {
   font-size: 30px;
-  margin: 26px 0;
-  color: var(--primary);
+  margin: 12px 0;
 }
 
 .budget-details {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
-  font-size: 13px;
-  color: var(--text-main);
+  font-size: 12px;
 }
 
-.progress-track {
+.progress-track,
+.income-progress-track {
   height: 9px;
-  background: rgba(255, 255, 255, 0.8);
+  background: #C8D8C3;
   border-radius: 20px;
-  margin-top: 24px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: var(--primary);
+  background: #354D3D;
   border-radius: 20px;
-  transition: width 0.3s ease;
 }
 
-.budget-card p {
+.budget-card > p {
   font-size: 12px;
-  color: var(--text-muted);
-  margin: 12px 0 0;
+  margin: 7px 0 0;
 }
 
-/* =================================
-   SPENDING CATEGORIES
-================================= */
-
+/* SPENDING CATEGORIES */
 .categories-card {
-  background: var(--beige);
-  color: var(--text-main);
-  min-height: 300px;
+  background: #FFFFFF;
+  color: #354D3D;
 }
 
-.categories-card h3 {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 700;
+.categories-card h3,
+.income-card h3,
+.transactions-card h3 {
+  font-size: 18px;
+  margin: 0 0 6px;
 }
 
-.categories-subtitle {
-  color: var(--text-muted);
-  font-size: 13px;
-  margin: 8px 0 0;
+.card-subtitle {
+  font-size: 12px;
+  color: #99948A;
+  margin: 0 0 12px;
 }
-
-/* Donut Chart */
 
 .chart-container {
-  position: relative;
+  height: 135px;
   width: 100%;
-  max-width: 230px;
-  height: 210px;
-  margin: 18px auto;
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 12px;
 }
 
-/* Category List */
-
 .category-list {
-  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .category-item,
-.category-info,
-.category-total {
+.category-info {
   display: flex;
   align-items: center;
-  justify-content: space-between;
 }
 
 .category-item {
-  margin-bottom: 16px;
-  font-size: 13px;
+  justify-content: space-between;
+  font-size: 12px;
 }
 
 .category-info {
-  justify-content: flex-start;
-  gap: 10px;
-  color: var(--text-main);
+  gap: 8px;
 }
 
 .category-dot {
-  width: 11px;
-  height: 11px;
-  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .category-item strong {
-  color: var(--text-main);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .category-total {
-  border-top: 1px solid var(--border-color);
-  padding-top: 16px;
-  margin-top: 20px;
-  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #EEEAE2;
+  margin-top: 12px;
+  padding-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.category-total strong {
-  color: var(--burgundy);
+/* INCOME SOURCES */
+.income-card {
+  background: #EAE6D9;
+  color: #354D3D;
 }
 
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
+.income-item {
+  margin-top: 17px;
+}
 
-@media (max-width: 850px) {
+.income-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.income-info strong {
+  font-size: 13px;
+}
+
+.income-progress-fill {
+  height: 100%;
+  background: #54775A;
+  border-radius: 20px;
+}
+
+.income-item p {
+  font-size: 11px;
+  color: #888477;
+  margin: 6px 0 0;
+}
+
+/* RECENT TRANSACTIONS */
+.transactions-card {
+  background: #FFFFFF;
+  color: #354D3D;
+}
+
+.transactions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-all {
+  font-size: 11px;
+  color: #54775A;
+}
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid #F0EEE8;
+}
+
+.transaction-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 9px;
+  background: #E2EBDD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.transaction-info strong {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transaction-info span {
+  font-size: 10px;
+  color: #99948A;
+}
+
+.transaction-amount {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.transaction-amount.income {
+  color: #54775A;
+}
+
+.transaction-amount.expense {
+  color: #A66B73;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
   :host {
-    gap: 16px;
-    padding: 16px;
-  }
-
-  .balance-card,
-  .budget-card,
-  .categories-card {
-    padding: 20px;
-  }
-}
-
-@media (max-width: 650px) {
-  :host {
-    grid-template-columns: 1fr;
-    padding: 12px;
-    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    align-content: start;
   }
 
   .balance-card {
-    grid-column: auto;
-  }
-
-  .balance-card h1 {
-    font-size: 30px;
+    grid-column: span 2;
+    min-height: 230px;
   }
 
   .budget-card,
-  .categories-card {
-    min-height: auto;
+  .categories-card,
+  .income-card,
+  .transactions-card {
+    min-height: 290px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  :host {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .balance-card {
+    grid-column: span 1;
+    min-height: 220px;
+  }
+
+  .budget-card,
+  .categories-card,
+  .income-card,
+  .transactions-card {
+    min-height: 260px;
+  }
+
+  .balance-card h1 {
+    font-size: 34px;
   }
 }
