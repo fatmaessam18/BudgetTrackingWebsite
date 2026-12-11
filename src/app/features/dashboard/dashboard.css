@@ -1,0 +1,304 @@
+
+/* =================================
+   DASHBOARD COLOR PALETTE
+================================= */
+
+:host {
+  --primary: #315B46;
+  --beige: #F3EFE7;
+  --sage: #DCE8D5;
+  --burgundy: #783F50;
+  --muted-rose: #E8D9DC;
+  --text-main: #4A403A;
+  --text-muted: #82796D;
+  --border-color: #E4DBCF;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #FAF8F4;
+  color: var(--text-main);
+}
+
+/* =================================
+   SHARED CARD STYLE
+================================= */
+
+.balance-card,
+.budget-card,
+.categories-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 26px;
+  border-radius: 20px;
+  border: 1px solid rgba(74, 64, 58, 0.06);
+  box-shadow: 0 4px 16px rgba(55, 45, 35, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.balance-card:hover,
+.budget-card:hover,
+.categories-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(55, 45, 35, 0.08);
+}
+
+/* =================================
+   ACTIVE BALANCE
+================================= */
+
+.balance-card {
+  grid-column: 1 / -1;
+  background: var(--beige);
+  color: var(--text-main);
+  min-height: 240px;
+}
+
+.balance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.wallet-icon {
+  font-size: 24px;
+}
+
+.balance-card h1 {
+  font-size: 38px;
+  font-weight: 700;
+  margin: 24px 0 8px;
+  color: var(--primary);
+}
+
+.balance-description {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.balance-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.balance-actions button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.expense-btn {
+  background: var(--primary);
+  color: white;
+}
+
+.expense-btn:hover {
+  background: #244735;
+}
+
+.income-btn {
+  background: #E9DFD2;
+  color: var(--text-main);
+}
+
+.income-btn:hover {
+  background: #DED0BF;
+}
+
+/* =================================
+   MONTHLY BUDGET / SAVINGS
+================================= */
+
+.budget-card {
+  background: var(--sage);
+  color: var(--text-main);
+  min-height: 300px;
+}
+
+.budget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.budget-header h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.budget-header span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--primary);
+}
+
+.budget-card h2 {
+  font-size: 30px;
+  margin: 26px 0;
+  color: var(--primary);
+}
+
+.budget-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+.progress-track {
+  height: 9px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.budget-card p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 12px 0 0;
+}
+
+/* =================================
+   SPENDING CATEGORIES
+================================= */
+
+.categories-card {
+  background: var(--beige);
+  color: var(--text-main);
+  min-height: 300px;
+}
+
+.categories-card h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.categories-subtitle {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+/* Donut Chart */
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 230px;
+  height: 210px;
+  margin: 18px auto;
+}
+
+/* Category List */
+
+.category-list {
+  margin-top: 20px;
+}
+
+.category-item,
+.category-info,
+.category-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.category-item {
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.category-info {
+  justify-content: flex-start;
+  gap: 10px;
+  color: var(--text-main);
+}
+
+.category-dot {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.category-item strong {
+  color: var(--text-main);
+  font-size: 13px;
+}
+
+.category-total {
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.category-total strong {
+  color: var(--burgundy);
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 850px) {
+  :host {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .balance-card,
+  .budget-card,
+  .categories-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 650px) {
+  :host {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 16px;
+  }
+
+  .balance-card {
+    grid-column: auto;
+  }
+
+  .balance-card h1 {
+    font-size: 30px;
+  }
+
+  .budget-card,
+  .categories-card {
+    min-height: auto;
+  }
+}

@@ -1,0 +1,86 @@
+
+<div class="balance-card">
+  <div class="balance-header">
+    <span>ACTIVE BALANCE</span>
+    <span class="wallet-icon">💰</span>
+  </div>
+
+  <h1>
+    {{ activeBalance | currency:'EGP ' }}
+  </h1>
+
+  <p class="balance-description">
+    Your available balance
+  </p>
+
+  <div class="balance-actions">
+    <button class="expense-btn">
+      + Add Expense
+    </button>
+
+    <button class="income-btn">
+      + Add Income
+    </button>
+  </div>
+</div>
+<div class="budget-card">
+  <div class="budget-header">
+    <h3>Monthly Budget</h3>
+    <span>THIS MONTH</span>
+  </div>
+
+  <h2>{{ monthlyBudget | currency:'EGP':'symbol':'1.0-0' }}</h2>
+
+  <div class="budget-details">
+    <span>
+      Spent: {{ totalSpent | currency:'EGP':'symbol':'1.0-0' }}
+    </span>
+
+    <span>
+      Remaining: {{ remainingBudget | currency:'EGP':'symbol':'1.0-0' }}
+    </span>
+  </div>
+
+  <div class="progress-track">
+    <div
+      class="progress-fill"
+      [style.width.%]="budgetPercentage">
+    </div>
+  </div>
+
+  <p>{{ budgetPercentage | number:'1.0-0' }}% of your budget used</p>
+</div>
+<div class="categories-card">
+  <h3>Spending Categories</h3>
+  <p class="categories-subtitle">Where your money goes</p>
+
+  <div class="chart-container">
+    <canvas #spendingChart></canvas>
+  </div>
+
+  <div class="category-list">
+    <div class="category-item" *ngFor="let category of spendingCategories">
+
+      <div class="category-info">
+        <span
+          class="category-dot"
+          [style.background]="category.color">
+        </span>
+
+        <span>{{ category.name }}</span>
+      </div>
+
+      <strong>
+        {{ category.amount | currency:'EGP ':'symbol':'1.0-0' }}
+      </strong>
+
+    </div>
+  </div>
+
+  <div class="category-total">
+    <span>Total Spending</span>
+    <strong>
+      {{ totalCategorySpending | currency:'EGP ':'symbol':'1.0-0' }}
+    </strong>
+  </div>
+</div>
