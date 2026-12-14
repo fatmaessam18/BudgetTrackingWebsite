@@ -1,1 +1,130 @@
 /* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ==============================
+   Global Design System
+   ============================== */
+
+:root {
+  --bg-page: #F5F6F8;
+  --bg-card: #FFFFFF;
+
+  --primary-lime: #A3E635;
+  --primary-dark: #14532D;
+
+  --text-main: #111827;
+  --text-muted: #6B7280;
+
+  --status-income: #16A34A;
+  --status-expense: #EF4444;
+
+  --border-subtle: #E5E7EB;
+
+  --radius-card: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.03);
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Global Reset */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Shared Page Container */
+
+.page-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Shared Cards */
+
+.finance-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+}
+
+/* Shared Buttons */
+
+.btn-primary {
+  background-color: var(--primary-dark);
+  color: white;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 12px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--primary-dark);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 12px 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Financial Status Colors */
+
+.text-income {
+  color: var(--status-income);
+}
+
+.text-expense {
+  color: var(--status-expense);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 16px;
+  }
+
+  .finance-card {
+    padding: 16px;
+  }
+}
