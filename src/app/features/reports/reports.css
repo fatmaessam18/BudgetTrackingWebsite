@@ -1,0 +1,65 @@
+.page {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  margin-bottom: 24px;
+}
+
+h2 { margin-top: 0; color: var(--text-main); }
+.muted { color: var(--text-muted); }
+.income { color: var(--status-income); }
+.expense { color: var(--status-expense); }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary div {
+  background: var(--bg-page);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary strong { font-size: 24px; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.table-wrap { overflow-x: auto; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.table th { color: var(--text-muted); font-weight: 500; }
+.progress-col { min-width: 160px; }
+
+mat-progress-bar {
+  --mat-progress-bar-active-indicator-color: var(--primary-dark);
+  --mat-progress-bar-track-color: var(--border-subtle);
+}

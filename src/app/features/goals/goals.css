@@ -1,0 +1,64 @@
+.page {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.form-card { margin-bottom: 24px; }
+
+.row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.row mat-form-field { flex: 1; min-width: 200px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.goal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.goal h3 { margin: 0 0 4px; color: var(--text-main); }
+.amount { font-size: 22px; font-weight: 700; color: var(--text-main); margin: 16px 0 12px; }
+.amount .muted { font-size: 14px; font-weight: 400; }
+.muted { color: var(--text-muted); }
+
+.percent { font-weight: 600; color: var(--primary-dark); margin: 8px 0 16px; }
+.percent.done { color: var(--status-income); }
+
+.deposit {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.deposit mat-form-field { flex: 1; }
+
+mat-progress-bar {
+  --mat-progress-bar-active-indicator-color: var(--primary-dark);
+  --mat-progress-bar-track-color: var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+.primary-btn {
+  --mat-button-filled-container-color: var(--primary-dark);
+  --mat-button-filled-label-text-color: #fff;
+  border-radius: var(--radius-pill);
+  height: 56px;
+}

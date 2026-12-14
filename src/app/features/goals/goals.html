@@ -1,1 +1,68 @@
-<p>goals works!</p>
+<div class="page">
+  <h1>Savings Goals</h1>
+
+  <div class="card form-card" [formGroup]="form">
+    <h2>New Goal</h2>
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Goal title</mat-label>
+        <input matInput formControlName="title" placeholder="e.g. Vacation fund" />
+        <mat-error>Title is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Target amount</mat-label>
+        <input matInput type="number" formControlName="targetAmount" />
+        <mat-error>Enter an amount greater than 0</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Deadline</mat-label>
+        <input matInput type="date" formControlName="deadline" />
+        <mat-error>Deadline is required</mat-error>
+      </mat-form-field>
+
+      <button mat-flat-button class="primary-btn" (click)="addGoal()">+ Add Goal</button>
+    </div>
+  </div>
+
+  <p *ngIf="loading()" class="muted">Loading goals...</p>
+  <p *ngIf="!loading() && goals().length === 0" class="muted">
+    No goals yet. Create your first one above.
+  </p>
+
+  <div class="grid">
+    <div class="card goal" *ngFor="let goal of goals()">
+      <div class="goal-head">
+        <div>
+          <h3>{{ goal.title }}</h3>
+          <span class="muted">Deadline: {{ goal.deadline | date: 'mediumDate' }}</span>
+        </div>
+        <button mat-icon-button (click)="deleteGoal(goal)" aria-label="Delete goal">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+
+      <p class="amount">
+        {{ goal.currentAmount | currency: 'EGP':'symbol':'1.0-0' }}
+        <span class="muted">of {{ goal.targetAmount | currency: 'EGP':'symbol':'1.0-0' }}</span>
+      </p>
+
+      <mat-progress-bar mode="determinate" [value]="progress(goal) * 100"></mat-progress-bar>
+      <p class="percent" [ngClass]="{ done: progress(goal) >= 1 }">
+        {{ progress(goal) | percent }}
+        <span *ngIf="progress(goal) >= 1">· Completed</span>
+      </p>
+
+      <div class="deposit">
+        <mat-form-field appearance="outline">
+          <mat-label>Add amount</mat-label>
+          <input matInput type="number" min="1"
+                 [ngModel]="deposits[goal.id ?? '']"
+                 (ngModelChange)="deposits[goal.id ?? ''] = $event" />
+        </mat-form-field>
+        <button mat-flat-button class="primary-btn" (click)="addDeposit(goal)">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
