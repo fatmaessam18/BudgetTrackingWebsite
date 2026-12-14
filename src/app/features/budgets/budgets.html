@@ -1,1 +1,128 @@
-<p>budgets works!</p>
+<div class="budgets-page">
+
+  <div class="page-header">
+    <h1>Monthly Budgets</h1>
+    <p>Set spending limits and track your expenses</p>
+  </div>
+
+  <div class="content-card">
+    <h2>{{ editingId ? 'Edit Budget' : 'Create New Budget' }}</h2>
+
+    <form [formGroup]="budgetForm" (ngSubmit)="saveBudget()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Month</label>
+          <input type="month" formControlName="month">
+        </div>
+
+        <div class="form-group">
+          <label>Expense Category</label>
+          <select formControlName="category">
+            <option value="">Select category</option>
+            <option *ngFor="let category of categories" [value]="category">
+              {{ category }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Monthly Limit (EGP)</label>
+          <input type="number" formControlName="limitAmount"
+                 placeholder="Enter budget amount">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">
+          {{ editingId ? 'Update Budget' : 'Add Budget' }}
+        </button>
+
+        <button type="button" class="cancel-btn"
+                *ngIf="editingId" (click)="resetForm()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <p class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <div class="content-card">
+    <h2>Budget Overview</h2>
+
+    <p *ngIf="loading">Loading budgets...</p>
+
+    <div class="budget-list" *ngIf="!loading">
+
+      <div class="budget-item"
+           *ngFor="let budget of budgets"
+           [ngClass]="{'over-budget': isOverBudget(budget)}"
+           [ngStyle]="{
+             'border-left-color': isOverBudget(budget)
+               ? 'var(--status-expense)' : '#54775A'
+           }">
+
+        <div class="budget-item-header">
+          <div>
+            <h3>{{ budget.category }}</h3>
+            <span>{{ budget.month }}</span>
+          </div>
+
+          <div class="budget-actions">
+            <button class="edit-btn" (click)="editBudget(budget)">
+              Edit
+            </button>
+
+            <button class="delete-btn" (click)="deleteBudget(budget.id)">
+              Delete
+            </button>
+          </div>
+        </div>
+
+        <div class="budget-numbers">
+          <span>
+            Spent:
+            {{ getSpent(budget) | currency:'EGP':'symbol':'1.0-0' }}
+          </span>
+
+          <span>
+            Limit:
+            {{ budget.limitAmount | currency:'EGP':'symbol':'1.0-0' }}
+          </span>
+        </div>
+
+        <mat-progress-bar
+          mode="determinate"
+          [value]="getPercentage(budget)"
+          [ngClass]="{'expense-progress': isOverBudget(budget)}"
+          [ngStyle]="{
+            '--mdc-linear-progress-active-indicator-color':
+              isOverBudget(budget) ? 'var(--status-expense)' : '#354D3D'
+          }">
+        </mat-progress-bar>
+
+        <p class="percentage"
+           [ngClass]="{'over-text': isOverBudget(budget)}">
+          {{ getPercentage(budget) | number:'1.0-0' }}% used
+
+          <strong *ngIf="isOverBudget(budget)">
+            - Budget exceeded!
+          </strong>
+        </p>
+
+      </div>
+
+      <p class="empty-message" *ngIf="budgets.length === 0">
+        No budgets added yet.
+      </p>
+
+    </div>
+  </div>
+
+</div>

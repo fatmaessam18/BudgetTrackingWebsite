@@ -1,1 +1,120 @@
-<p>income works!</p>
+<div class="income-page">
+
+  <div class="page-header">
+    <h1>Income Tracking</h1>
+    <p>Manage your income sources</p>
+  </div>
+
+  <div class="content-card">
+    <h2>{{ editingId ? 'Edit Income' : 'Add New Income' }}</h2>
+
+    <form [formGroup]="incomeForm" (ngSubmit)="saveIncome()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Income Title</label>
+          <input type="text" formControlName="title"
+                 placeholder="Enter income title">
+        </div>
+
+        <div class="form-group">
+          <label>Amount (EGP)</label>
+          <input type="number" formControlName="amount"
+                 placeholder="Enter amount">
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select formControlName="category">
+            <option value="">Select category</option>
+            <option *ngFor="let category of categories" [value]="category">
+              {{ category }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" formControlName="date">
+        </div>
+
+        <div class="form-group">
+          <label>Notes</label>
+          <input type="text" formControlName="notes"
+                 placeholder="Optional notes">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">
+          {{ editingId ? 'Update Income' : 'Add Income' }}
+        </button>
+
+        <button type="button" class="cancel-btn"
+                *ngIf="editingId" (click)="resetForm()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <p class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <div class="content-card">
+    <h2>Income Records</h2>
+
+    <p *ngIf="loading">Loading income...</p>
+
+    <table mat-table [dataSource]="incomes" *ngIf="!loading">
+
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let income">{{ income.title }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="category">
+        <th mat-header-cell *matHeaderCellDef>Category</th>
+        <td mat-cell *matCellDef="let income">{{ income.category }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="amount">
+        <th mat-header-cell *matHeaderCellDef>Amount</th>
+        <td mat-cell *matCellDef="let income">
+          {{ income.amount | currency:'EGP':'symbol':'1.0-0' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell *matCellDef="let income">{{ income.date }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let income">
+          <button class="edit-btn" (click)="editIncome(income)">
+            Edit
+          </button>
+
+          <button class="delete-btn" (click)="deleteIncome(income.id)">
+            Delete
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+    </table>
+
+    <p class="empty-message" *ngIf="!loading && incomes.length === 0">
+      No income records yet.
+    </p>
+  </div>
+
+</div>
