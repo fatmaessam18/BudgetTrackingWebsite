@@ -1,21 +1,31 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #F4F1E8;
+  font-family: Arial, sans-serif;
+  color: #354D3D;
+}
+
 .page {
   padding: 24px;
   max-width: 1200px;
   margin: 0 auto;
 }
 
+h1 { font-size: 28px; margin: 0 0 20px; }
+h2 { font-size: 18px; margin: 0 0 14px; }
+
 .card {
-  background: var(--bg-card);
-  border-radius: var(--radius-card);
-  padding: 24px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-  margin-bottom: 24px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(53, 77, 61, 0.08);
+  margin-bottom: 20px;
 }
 
-h2 { margin-top: 0; color: var(--text-main); }
-.muted { color: var(--text-muted); }
-.income { color: var(--status-income); }
-.expense { color: var(--status-expense); }
+.muted { color: #99948A; }
+.income { color: #54775A; }
+.expense { color: #A66B73; }
 
 .summary {
   display: grid;
@@ -25,7 +35,7 @@ h2 { margin-top: 0; color: var(--text-main); }
 }
 
 .summary div {
-  background: var(--bg-page);
+  background: #EAE6D9;
   border-radius: 16px;
   padding: 16px;
   display: flex;
@@ -47,19 +57,20 @@ h2 { margin-top: 0; color: var(--text-main); }
 .table {
   width: 100%;
   border-collapse: collapse;
+  font-size: 13px;
 }
 
 .table th,
 .table td {
   text-align: left;
   padding: 12px 8px;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid #EEEAE2;
 }
 
-.table th { color: var(--text-muted); font-weight: 500; }
+.table th { color: #99948A; font-weight: 600; }
 .progress-col { min-width: 160px; }
 
 mat-progress-bar {
-  --mat-progress-bar-active-indicator-color: var(--primary-dark);
-  --mat-progress-bar-track-color: var(--border-subtle);
+  --mat-progress-bar-active-indicator-color: #354D3D;
+  --mat-progress-bar-track-color: #C8D8C3;
 }

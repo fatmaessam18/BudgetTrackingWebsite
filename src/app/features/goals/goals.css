@@ -1,14 +1,25 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #F4F1E8;
+  font-family: Arial, sans-serif;
+  color: #354D3D;
+}
+
 .page {
   padding: 24px;
   max-width: 1200px;
   margin: 0 auto;
 }
 
+h1 { font-size: 28px; margin: 0 0 20px; }
+h2 { font-size: 18px; margin: 0 0 14px; }
+
 .card {
-  background: var(--bg-card);
-  border-radius: var(--radius-card);
-  padding: 24px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(53, 77, 61, 0.08);
 }
 
 .form-card { margin-bottom: 24px; }
@@ -25,7 +36,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 24px;
+  gap: 20px;
 }
 
 .goal-head {
@@ -34,13 +45,13 @@
   align-items: flex-start;
 }
 
-.goal h3 { margin: 0 0 4px; color: var(--text-main); }
-.amount { font-size: 22px; font-weight: 700; color: var(--text-main); margin: 16px 0 12px; }
-.amount .muted { font-size: 14px; font-weight: 400; }
-.muted { color: var(--text-muted); }
+.goal h3 { margin: 0 0 4px; font-size: 18px; }
+.amount { font-size: 26px; font-weight: 700; margin: 16px 0 12px; }
+.amount .muted { font-size: 13px; font-weight: 400; }
+.muted { color: #99948A; font-size: 13px; }
 
-.percent { font-weight: 600; color: var(--primary-dark); margin: 8px 0 16px; }
-.percent.done { color: var(--status-income); }
+.percent { font-size: 13px; font-weight: 600; color: #54775A; margin: 8px 0 16px; }
+.percent.done { color: #354D3D; }
 
 .deposit {
   display: flex;
@@ -51,14 +62,14 @@
 .deposit mat-form-field { flex: 1; }
 
 mat-progress-bar {
-  --mat-progress-bar-active-indicator-color: var(--primary-dark);
-  --mat-progress-bar-track-color: var(--border-subtle);
-  border-radius: var(--radius-pill);
+  --mat-progress-bar-active-indicator-color: #354D3D;
+  --mat-progress-bar-track-color: #C8D8C3;
+  border-radius: 20px;
 }
 
 .primary-btn {
-  --mat-button-filled-container-color: var(--primary-dark);
-  --mat-button-filled-label-text-color: #fff;
-  border-radius: var(--radius-pill);
+  --mat-button-filled-container-color: #354D3D;
+  --mat-button-filled-label-text-color: #FFFFFF;
+  border-radius: 10px;
   height: 56px;
 }
