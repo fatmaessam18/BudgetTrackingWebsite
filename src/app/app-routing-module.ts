@@ -2,6 +2,10 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
+// Authentication Guard
+import { authGuard } from './guards/auth.guard';
+
+// Components
 import { Dashboard } from './features/dashboard/dashboard';
 import { Login } from './features/auth/login/login';
 import { Register } from './features/auth/register/register';
@@ -12,18 +16,68 @@ import { Goals } from './features/goals/goals';
 import { Reports } from './features/reports/reports';
 
 const routes: Routes = [
-  { path: 'login', component: Login },
-  { path: 'register', component: Register },
-  { path: 'dashboard', component: Dashboard },
-  { path: 'expenses', component: Expenses },
-  { path: 'income', component: Income },
-  { path: 'budgets', component: Budgets },
-  { path: 'goals', component: Goals },
-  { path: 'reports', component: Reports },
 
-  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  // Public routes
+  {
+    path: 'login',
+    component: Login
+  },
 
-  { path: '**', redirectTo: 'dashboard' }
+  {
+    path: 'register',
+    component: Register
+  },
+
+  // Protected routes
+  {
+    path: 'dashboard',
+    component: Dashboard,
+    canActivate: [authGuard]
+  },
+
+  {
+    path: 'expenses',
+    component: Expenses,
+    canActivate: [authGuard]
+  },
+
+  {
+    path: 'income',
+    component: Income,
+    canActivate: [authGuard]
+  },
+
+  {
+    path: 'budgets',
+    component: Budgets,
+    canActivate: [authGuard]
+  },
+
+  {
+    path: 'goals',
+    component: Goals,
+    canActivate: [authGuard]
+  },
+
+  {
+    path: 'reports',
+    component: Reports,
+    canActivate: [authGuard]
+  },
+
+  // Default route
+  {
+    path: '',
+    redirectTo: 'dashboard',
+    pathMatch: 'full'
+  },
+
+  // Unknown routes
+  {
+    path: '**',
+    redirectTo: 'dashboard'
+  }
+
 ];
 
 @NgModule({

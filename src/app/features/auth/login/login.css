@@ -1,0 +1,149 @@
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background: var(--bg-page);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 36px;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-subtle);
+}
+
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.brand-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-lime);
+  color: var(--primary-dark);
+  border-radius: 16px;
+}
+
+.brand-icon mat-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 28px;
+}
+
+.auth-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-heading h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--text-main);
+  margin: 0 0 8px;
+}
+
+.auth-heading p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.validation-error {
+  font-size: 12px;
+  color: var(--status-expense);
+  margin: -10px 0 12px 16px;
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #B91C1C;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.error-banner mat-icon {
+  flex-shrink: 0;
+}
+
+.submit-button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: var(--radius-pill);
+  background-color: var(--primary-dark) !important;
+  color: white !important;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+}
+
+.auth-footer {
+  font-size: 13px;
+  text-align: center;
+  color: var(--text-muted);
+  margin: 24px 0 0;
+}
+
+.auth-footer a {
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+
+  .auth-page {
+    padding: 16px;
+  }
+
+  .auth-card {
+    padding: 24px;
+  }
+
+  .auth-heading h1 {
+    font-size: 24px;
+  }
+
+}
