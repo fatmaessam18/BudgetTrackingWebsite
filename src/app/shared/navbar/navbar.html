@@ -1,1 +1,79 @@
-<p>navbar works!</p>
+
+<header
+  class="navbar-wrapper"
+  *ngIf="currentUser$ | async as user">
+
+  <div class="navbar">
+
+    <!-- Left section: User profile -->
+    <div class="user-section">
+
+      <div class="avatar">
+        {{ getInitials(user.fullName) }}
+      </div>
+
+      <div class="user-info">
+
+        <h3>Hello, {{ getFirstName(user.fullName) }}</h3>
+
+        <p>Welcome back</p>
+
+      </div>
+
+    </div>
+
+    <!-- Center section: Navigation -->
+    <nav
+      class="nav-links"
+      aria-label="Main navigation">
+
+      <a
+        *ngFor="let link of navLinks"
+        [routerLink]="link.path"
+        routerLinkActive="active-link"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link">
+
+        {{ link.label }}
+
+      </a>
+
+    </nav>
+
+    <!-- Right section: Actions -->
+    <div class="nav-actions">
+
+      <!-- Notifications -->
+      <button
+        mat-icon-button
+        type="button"
+        class="notification-button"
+        aria-label="Notifications"
+        (click)="showNotifications()">
+
+        <mat-icon>notifications_none</mat-icon>
+
+      </button>
+
+      <!-- Logout -->
+      <button
+        mat-flat-button
+        type="button"
+        class="logout-button"
+        [disabled]="isLoggingOut()"
+        (click)="logout()">
+
+        <mat-icon>logout</mat-icon>
+
+        {{ isLoggingOut()
+          ? 'Logging out...'
+          : 'Log out' }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+</header>

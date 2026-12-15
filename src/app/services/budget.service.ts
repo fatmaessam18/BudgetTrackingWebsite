@@ -1,10 +1,25 @@
+
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+
+import {
+  Observable,
+  from,
+  of,
+  throwError
+} from 'rxjs';
+
+import {
+  map,
+  switchMap
+} from 'rxjs/operators';
+
 import { Budget } from '../models/finance.models';
 
-const BASE_URL =
-  'https://budgettrackingwebsite-default-rtdb.europe-west1.firebasedatabase.app';
+import {
+  BASE_URL,
+  firebaseAuth
+} from '../config/firebase.config';
 
 @Injectable({
   providedIn: 'root'
@@ -15,32 +30,119 @@ export class BudgetService {
 
   constructor(private http: HttpClient) {}
 
+  // Get the currently authenticated user's UID
+  private getUserId(): Observable<string> {
+
+    return from(firebaseAuth.authStateReady()).pipe(
+
+      switchMap(() => {
+
+        const user = firebaseAuth.currentUser;
+
+        if (!user) {
+          return throwError(
+            () => new Error('User is not authenticated')
+          );
+        }
+
+        return of(user.uid);
+
+      })
+
+    );
+
+  }
+
+  // GET all budgets belonging to the current user
   getBudgets(): Observable<Budget[]> {
-    return this.http
-      .get<Record<string, Budget> | null>(`${this.url}.json`)
-      .pipe(
-        map(response =>
-          response
-            ? Object.entries(response).map(([id, budget]) => ({
-                ...budget,
-                id
-              }))
-            : []
+
+    return this.getUserId().pipe(
+
+      switchMap(uid =>
+        this.http.get<Record<string, Budget> | null>(
+          `${this.url}/${uid}.json`
         )
-      );
+      ),
+
+      map(response =>
+        response
+          ? Object.entries(response).map(([id, budget]) => ({
+              ...budget,
+              id
+            }))
+          : []
+      )
+
+    );
+
   }
 
+  // ADD a new budget
   addBudget(budget: Budget): Observable<any> {
-    const { id, ...data } = budget;
-    return this.http.post(`${this.url}.json`, data);
+
+    return this.getUserId().pipe(
+
+      switchMap(uid => {
+
+        const { id, ...data } = budget;
+
+        const budgetData = {
+          ...data,
+          userId: uid
+        };
+
+        return this.http.post(
+          `${this.url}/${uid}.json`,
+          budgetData
+        );
+
+      })
+
+    );
+
   }
 
-  updateBudget(id: string, budget: Budget): Observable<any> {
-    const { id: ignoredId, ...data } = budget;
-    return this.http.put(`${this.url}/${id}.json`, data);
+  // UPDATE an existing budget
+  updateBudget(
+    id: string,
+    budget: Budget
+  ): Observable<any> {
+
+    return this.getUserId().pipe(
+
+      switchMap(uid => {
+
+        const { id: ignoredId, ...data } = budget;
+
+        const budgetData = {
+          ...data,
+          userId: uid
+        };
+
+        return this.http.put(
+          `${this.url}/${uid}/${id}.json`,
+          budgetData
+        );
+
+      })
+
+    );
+
   }
 
+  // DELETE a budget
   deleteBudget(id: string): Observable<any> {
-    return this.http.delete(`${this.url}/${id}.json`);
+
+    return this.getUserId().pipe(
+
+      switchMap(uid =>
+        this.http.delete(
+          `${this.url}/${uid}/${id}.json`
+        )
+      )
+
+    );
+
   }
+
 }
