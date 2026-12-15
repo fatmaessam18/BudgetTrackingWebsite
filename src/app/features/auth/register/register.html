@@ -137,27 +137,6 @@
         Passwords do not match.
       </p>
 
-      <!-- Currency -->
-      <mat-form-field appearance="outline">
-
-        <mat-label>Preferred currency</mat-label>
-
-        <mat-icon matPrefix>payments</mat-icon>
-
-        <mat-select formControlName="currency">
-
-          <mat-option
-            *ngFor="let currency of currencies"
-            [value]="currency.code">
-
-            {{ currency.code }} - {{ currency.name }}
-
-          </mat-option>
-
-        </mat-select>
-
-      </mat-form-field>
-
       <!-- Registration error -->
       <div
         class="error-banner"
@@ -193,3 +172,4 @@
   </div>
 
 </div>
+
