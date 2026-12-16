@@ -7,17 +7,29 @@
     <span class="wallet-icon">💰</span>
   </div>
 
+  <ng-container *ngIf="!isLoading; else balanceLoading">
   <h1>
     {{ activeBalance | currency:'EGP':'symbol':'1.0-0' }}
   </h1>
+</ng-container>
+
+<ng-template #balanceLoading>
+  <h1>Loading...</h1>
+</ng-template>
+  
 
   <p class="balance-description">
     Your available balance
   </p>
 
   <div class="balance-actions">
-    <button class="expense-btn">+ Add Expense</button>
-    <button class="income-btn">+ Add Income</button>
+    <button class="expense-btn" routerLink="/expenses">
+      + Add Expense
+    </button>
+
+    <button class="income-btn" routerLink="/income">
+      + Add Income
+    </button>
   </div>
 
 </div>

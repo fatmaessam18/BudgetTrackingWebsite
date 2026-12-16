@@ -1,3 +1,4 @@
+
 <div class="income-page">
 
   <div class="page-header">
@@ -48,8 +49,13 @@
       </div>
 
       <div class="form-actions">
-        <button type="submit" class="primary-btn">
-          {{ editingId ? 'Update Income' : 'Add Income' }}
+        <button type="submit" class="primary-btn"
+                [disabled]="isSaving">
+          {{
+            isSaving
+              ? 'Saving...'
+              : (editingId ? 'Update Income' : 'Add Income')
+          }}
         </button>
 
         <button type="button" class="cancel-btn"
@@ -74,12 +80,21 @@
 
       <ng-container matColumnDef="title">
         <th mat-header-cell *matHeaderCellDef>Title</th>
-        <td mat-cell *matCellDef="let income">{{ income.title }}</td>
+
+        <td mat-cell *matCellDef="let income">
+          {{ income.title }}
+
+          <small style="display: block; font-size: 10px; color: #888;">
+            ID: {{ income.id }}
+          </small>
+        </td>
       </ng-container>
 
       <ng-container matColumnDef="category">
         <th mat-header-cell *matHeaderCellDef>Category</th>
-        <td mat-cell *matCellDef="let income">{{ income.category }}</td>
+        <td mat-cell *matCellDef="let income">
+          {{ income.category }}
+        </td>
       </ng-container>
 
       <ng-container matColumnDef="amount">
@@ -91,17 +106,22 @@
 
       <ng-container matColumnDef="date">
         <th mat-header-cell *matHeaderCellDef>Date</th>
-        <td mat-cell *matCellDef="let income">{{ income.date }}</td>
+        <td mat-cell *matCellDef="let income">
+          {{ income.date }}
+        </td>
       </ng-container>
 
       <ng-container matColumnDef="actions">
         <th mat-header-cell *matHeaderCellDef>Actions</th>
+
         <td mat-cell *matCellDef="let income">
-          <button class="edit-btn" (click)="editIncome(income)">
+          <button type="button" class="edit-btn"
+                  (click)="editIncome(income)">
             Edit
           </button>
 
-          <button class="delete-btn" (click)="deleteIncome(income.id)">
+          <button type="button" class="delete-btn"
+                  (click)="deleteIncome(income.id)">
             Delete
           </button>
         </td>
