@@ -1,7 +1,13 @@
+
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Transaction } from '../../models/finance.models';
-import { INCOME_CATEGORIES } from '../../models/finance.models';
+import { finalize } from 'rxjs/operators';
+
+import {
+  Transaction,
+  INCOME_CATEGORIES
+} from '../../models/finance.models';
+
 import { TransactionService } from '../../services/transaction.service';
 
 @Component({
@@ -11,16 +17,22 @@ import { TransactionService } from '../../services/transaction.service';
   styleUrl: './income.css'
 })
 export class Income implements OnInit {
+
   incomeForm: FormGroup;
   incomes: Transaction[] = [];
   categories = INCOME_CATEGORIES;
 
   displayedColumns: string[] = [
-    'title', 'category', 'amount', 'date', 'actions'
+    'title',
+    'category',
+    'amount',
+    'date',
+    'actions'
   ];
 
   editingId: string | null = null;
   loading = false;
+  isSaving = false;
   errorMessage = '';
 
   constructor(
@@ -40,55 +52,94 @@ export class Income implements OnInit {
     this.loadIncomes();
   }
 
+  // Load income records
   loadIncomes(): void {
     this.loading = true;
 
     this.transactionService.getTransactions().subscribe({
       next: (data: Transaction[]) => {
-        this.incomes = data.filter(item => item.type === 'income');
+        this.incomes = data.filter(
+          item => item.type === 'income'
+        );
+
         this.loading = false;
       },
-      error: () => {
+
+      error: error => {
+        console.error('Income loading error:', error);
         this.errorMessage = 'Failed to load income.';
         this.loading = false;
       }
     });
   }
 
+  // Add or update income
   saveIncome(): void {
+
+    // Prevent repeated submissions
+    if (this.isSaving) {
+      return;
+    }
+
     if (this.incomeForm.invalid) {
       this.incomeForm.markAllAsTouched();
       return;
     }
 
+    this.isSaving = true;
+    this.errorMessage = '';
+
     const income: Transaction = {
       ...this.incomeForm.value,
-      userId: 'demo-user',
+      userId: '',
       type: 'income',
-      isRecurring: false
+      isRecurring: false,
+      amount: Number(this.incomeForm.value.amount)
     };
+if (this.editingId) {
 
-    if (this.editingId) {
-      this.transactionService
-        .updateTransaction(this.editingId, income)
-        .subscribe({
-          next: () => {
-            this.resetForm();
-            this.loadIncomes();
-          },
-          error: () => this.errorMessage = 'Failed to update income.'
-        });
-    } else {
-      this.transactionService.addTransaction(income).subscribe({
-        next: () => {
-          this.resetForm();
-          this.loadIncomes();
-        },
-        error: () => this.errorMessage = 'Failed to add income.'
-      });
-    }
-  }
+  const id = this.editingId;
 
+  this.transactionService.updateTransaction(id, income)
+    .pipe(
+      finalize(() => {
+        this.isSaving = false;
+      })
+    )
+    .subscribe({
+      next: () => {
+        this.resetForm();
+        this.loadIncomes();
+      },
+      error: error => {
+        console.error('Income update error:', error);
+        this.errorMessage = 'Failed to update income.';
+      }
+    });
+
+} else {
+
+  this.transactionService.addTransaction(income)
+    .pipe(
+      finalize(() => {
+        this.isSaving = false;
+      })
+    )
+    .subscribe({
+      next: () => {
+        this.resetForm();
+        this.loadIncomes();
+      },
+      error: error => {
+        console.error('Income add error:', error);
+        this.errorMessage = 'Failed to add income.';
+      }
+    });
+
+}
+}
+
+  // Edit income
   editIncome(income: Transaction): void {
     if (!income.id) return;
 
@@ -103,20 +154,38 @@ export class Income implements OnInit {
     });
   }
 
+  // Delete income
   deleteIncome(id?: string): void {
     if (!id) return;
 
-    if (confirm('Are you sure you want to delete this income?')) {
-      this.transactionService.deleteTransaction(id).subscribe({
-        next: () => this.loadIncomes(),
-        error: () => this.errorMessage = 'Failed to delete income.'
-      });
+    if (!confirm('Are you sure you want to delete this income?')) {
+      return;
     }
+
+    this.transactionService.deleteTransaction(id).subscribe({
+      next: () => {
+        this.loadIncomes();
+      },
+
+      error: error => {
+        console.error('Income deletion error:', error);
+        this.errorMessage = 'Failed to delete income.';
+      }
+    });
   }
 
+  // Reset form
   resetForm(): void {
     this.editingId = null;
-    this.incomeForm.reset();
+
+    this.incomeForm.reset({
+      title: '',
+      amount: null,
+      category: '',
+      date: '',
+      notes: ''
+    });
+
     this.errorMessage = '';
   }
 }
