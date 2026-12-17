@@ -1,5 +1,5 @@
-
-import { Component, OnInit } from '@angular/core';
+﻿
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import {
   Budget,
@@ -16,6 +16,8 @@ import { TransactionService } from '../../services/transaction.service';
   styleUrl: './budgets.css'
 })
 export class Budgets implements OnInit {
+  private cdr = inject(ChangeDetectorRef);
+
 
   budgetForm: FormGroup;
   budgets: Budget[] = [];
@@ -50,11 +52,13 @@ export class Budgets implements OnInit {
       next: data => {
         this.budgets = data;
         this.loading = false;
+        this.cdr.detectChanges();
       },
       error: error => {
         console.error('Load Budgets Error:', error);
         this.errorMessage = 'Failed to load budgets.';
         this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -167,3 +171,4 @@ export class Budgets implements OnInit {
     this.errorMessage = '';
   }
 }
+

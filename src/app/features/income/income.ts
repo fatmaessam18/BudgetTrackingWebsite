@@ -1,5 +1,5 @@
-
-import { Component, OnInit } from '@angular/core';
+﻿
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
 
@@ -17,6 +17,8 @@ import { TransactionService } from '../../services/transaction.service';
   styleUrl: './income.css'
 })
 export class Income implements OnInit {
+  private cdr = inject(ChangeDetectorRef);
+
 
   incomeForm: FormGroup;
   incomes: Transaction[] = [];
@@ -63,12 +65,14 @@ export class Income implements OnInit {
         );
 
         this.loading = false;
+        this.cdr.detectChanges();
       },
 
       error: error => {
         console.error('Income loading error:', error);
         this.errorMessage = 'Failed to load income.';
         this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -189,3 +193,4 @@ if (this.editingId) {
     this.errorMessage = '';
   }
 }
+

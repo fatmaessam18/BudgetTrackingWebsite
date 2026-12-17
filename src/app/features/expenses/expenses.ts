@@ -1,5 +1,5 @@
-
-import { Component, OnInit } from '@angular/core';
+﻿
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
@@ -13,6 +13,8 @@ import { TransactionService } from '../../services/transaction.service';
   styleUrl: './expenses.css',
 })
 export class Expenses implements OnInit {
+  private cdr = inject(ChangeDetectorRef);
+
 
   expenses: Transaction[] = [];
   filteredExpenses: Transaction[] = [];
@@ -64,9 +66,11 @@ export class Expenses implements OnInit {
 
         this.applyFilter();
         this.isLoading = false;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.isLoading = false;
+        this.cdr.detectChanges();
         this.showMessage('Could not load expenses.');
       }
     });
@@ -179,3 +183,4 @@ export class Expenses implements OnInit {
     });
   }
 }
+

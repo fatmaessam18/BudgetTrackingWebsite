@@ -1,5 +1,5 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { catchError, forkJoin, of } from 'rxjs';
+import { Component, OnInit, computed, inject, signal, ChangeDetectorRef } from '@angular/core';
+import { forkJoin } from 'rxjs';
 import { Budget, SavingsGoal, Transaction } from '../../models/finance.models';
 import { AuthService } from '../../services/auth.service';
 import { BudgetService } from '../../services/budget.service';
@@ -13,6 +13,8 @@ import { TransactionService } from '../../services/transaction.service';
   styleUrl: './reports.css'
 })
 export class Reports implements OnInit {
+  private cdr = inject(ChangeDetectorRef);
+
   private auth = inject(AuthService);
   private transactionService = inject(TransactionService);
   private budgetService = inject(BudgetService);
@@ -24,7 +26,7 @@ export class Reports implements OnInit {
   transactions = signal<Transaction[]>([]);
   budgets = signal<Budget[]>([]);
   goals = signal<SavingsGoal[]>([]);
-  selectedMonth = signal(new Date().toISOString().slice(0, 7)); // 'YYYY-MM'
+  selectedMonth = signal(new Date().toISOString().slice(0, 7));
 
   totalIncome = computed(() => this.total('income'));
   totalExpenses = computed(() => this.total('expense'));
@@ -62,14 +64,22 @@ export class Reports implements OnInit {
     const userId = this.auth.getCurrentUser()?.id;
 
     forkJoin({
-      tx: this.transactionService.getTransactions().pipe(catchError(() => of([] as Transaction[]))),
-      budgets: this.budgetService.getBudgets().pipe(catchError(() => of([] as Budget[]))),
-      goals: this.goalService.getGoals().pipe(catchError(() => of([] as SavingsGoal[])))
-    }).subscribe(({ tx, budgets, goals }) => {
-      this.transactions.set(tx.filter(t => t.userId === userId));
-      this.budgets.set(budgets.filter(b => b.userId === userId));
-      this.goals.set(goals.filter(g => g.userId === userId));
-      this.loading.set(false);
+      tx: this.transactionService.getTransactions(),
+      budgets: this.budgetService.getBudgets(),
+      goals: this.goalService.getGoals()
+    }).subscribe({
+      next: ({ tx, budgets, goals }) => {
+        this.transactions.set(tx.filter(t => t.userId === userId));
+        this.budgets.set(budgets.filter(b => b.userId === userId));
+        this.goals.set(goals.filter(g => g.userId === userId));
+        this.loading.set(false);
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.error.set(true);
+        this.loading.set(false);
+        this.cdr.detectChanges();
+      }
     });
   }
 

@@ -1,3 +1,5 @@
+﻿import { inject } from '@angular/core';
+import { ChangeDetectorRef } from '@angular/core';
 
 import {
   Component,
@@ -27,6 +29,7 @@ import { BudgetService } from '../../services/budget.service';
   styleUrl: './dashboard.css',
 })
 export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
+  private cdr = inject(ChangeDetectorRef);
 
   constructor(
     private transactionService: TransactionService,
@@ -164,6 +167,7 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
 
           // Active Balance can now display its real value
           this.isLoading = false;
+          this.cdr.detectChanges();
         },
 
         error: error => {
@@ -177,6 +181,7 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
             'Could not load transactions. Please check your connection.';
 
           this.isLoading = false;
+          this.cdr.detectChanges();
         }
 
       });
@@ -460,3 +465,5 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
   }
 
 }
+
+

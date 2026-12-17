@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+﻿import { Component, OnInit, inject, signal, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SavingsGoal } from '../../models/finance.models';
@@ -12,6 +12,8 @@ import { GoalService } from '../../services/goal.service';
   styleUrl: './goals.css'
 })
 export class Goals implements OnInit {
+  private cdr = inject(ChangeDetectorRef);
+
   private fb = inject(FormBuilder);
   private goalService = inject(GoalService);
   private auth = inject(AuthService);
@@ -37,9 +39,11 @@ export class Goals implements OnInit {
       next: all => {
         this.goals.set(all.filter(g => g.userId === userId));
         this.loading.set(false);
+        this.cdr.detectChanges();
       },
       error: () => {
         this.loading.set(false);
+        this.cdr.detectChanges();
         this.notify('Failed to load goals');
       }
     });

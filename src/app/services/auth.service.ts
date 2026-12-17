@@ -1,4 +1,4 @@
-
+﻿
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
@@ -36,6 +36,9 @@ import {
 })
 export class AuthService {
 
+  private userLoaded = false;
+  private loadingUser$?: Observable<AppUser | null>;
+
   private currentUserSubject =
     new BehaviorSubject<AppUser | null>(null);
 
@@ -48,6 +51,8 @@ export class AuthService {
 
       if (!user) {
         this.currentUserSubject.next(null);
+        this.userLoaded = true;
+        this.loadingUser$ = undefined;
       }
 
     });
@@ -89,6 +94,7 @@ export class AuthService {
 
           tap((savedUser) => {
             this.currentUserSubject.next(savedUser);
+            this.userLoaded = true;
           }),
 
           // Remove newly created account if profile saving fails
@@ -144,6 +150,7 @@ export class AuthService {
             };
 
             this.currentUserSubject.next(loggedInUser);
+            this.userLoaded = true;
 
             return of(loggedInUser);
 
@@ -172,6 +179,8 @@ export class AuthService {
 
       tap(() => {
         this.currentUserSubject.next(null);
+        this.userLoaded = true;
+        this.loadingUser$ = undefined;
       })
 
     );
@@ -189,6 +198,8 @@ export class AuthService {
 
         if (!firebaseUser) {
           this.currentUserSubject.next(null);
+        this.userLoaded = true;
+        this.loadingUser$ = undefined;
           return of(null);
         }
 
@@ -225,3 +236,5 @@ export class AuthService {
   }
 
 }
+
+
