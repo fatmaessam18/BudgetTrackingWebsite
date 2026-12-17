@@ -1,5 +1,5 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { forkJoin } from 'rxjs';
+import { catchError, forkJoin, of } from 'rxjs';
 import { Budget, SavingsGoal, Transaction } from '../../models/finance.models';
 import { AuthService } from '../../services/auth.service';
 import { BudgetService } from '../../services/budget.service';
@@ -26,7 +26,6 @@ export class Reports implements OnInit {
   goals = signal<SavingsGoal[]>([]);
   selectedMonth = signal(new Date().toISOString().slice(0, 7)); // 'YYYY-MM'
 
-  // Report 1: Income vs. Expenses
   totalIncome = computed(() => this.total('income'));
   totalExpenses = computed(() => this.total('expense'));
   balance = computed(() => this.totalIncome() - this.totalExpenses());
@@ -42,7 +41,6 @@ export class Reports implements OnInit {
     return Object.values(months).sort((a, b) => b.month.localeCompare(a.month));
   });
 
-  // Report 2: Budget Variance (for the selected month)
   variance = computed(() => {
     const month = this.selectedMonth();
     return this.budgets()
@@ -64,24 +62,17 @@ export class Reports implements OnInit {
     const userId = this.auth.getCurrentUser()?.id;
 
     forkJoin({
-      tx: this.transactionService.getTransactions(),
-      budgets: this.budgetService.getBudgets(),
-      goals: this.goalService.getGoals()
-    }).subscribe({
-      next: ({ tx, budgets, goals }) => {
-        this.transactions.set(tx.filter(t => t.userId === userId));
-        this.budgets.set(budgets.filter(b => b.userId === userId));
-        this.goals.set(goals.filter(g => g.userId === userId));
-        this.loading.set(false);
-      },
-      error: () => {
-        this.error.set(true);
-        this.loading.set(false);
-      }
+      tx: this.transactionService.getTransactions().pipe(catchError(() => of([] as Transaction[]))),
+      budgets: this.budgetService.getBudgets().pipe(catchError(() => of([] as Budget[]))),
+      goals: this.goalService.getGoals().pipe(catchError(() => of([] as SavingsGoal[])))
+    }).subscribe(({ tx, budgets, goals }) => {
+      this.transactions.set(tx.filter(t => t.userId === userId));
+      this.budgets.set(budgets.filter(b => b.userId === userId));
+      this.goals.set(goals.filter(g => g.userId === userId));
+      this.loading.set(false);
     });
   }
 
-  // Report 3: Savings Progress
   progress(goal: SavingsGoal): number {
     return Math.min(goal.currentAmount / goal.targetAmount, 1);
   }

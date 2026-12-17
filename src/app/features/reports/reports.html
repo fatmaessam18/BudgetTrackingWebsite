@@ -1,13 +1,16 @@
-<div class="page">
-  <h1>Reports</h1>
+<div class="reports-page">
+  <div class="page-header">
+    <h1>Reports</h1>
+    <p>Your income, budgets and savings at a glance</p>
+  </div>
 
-  <p *ngIf="loading()" class="muted">Loading reports...</p>
-  <p *ngIf="error()" class="muted">Could not load report data.</p>
+  <p *ngIf="loading()" class="empty-message">Loading reports...</p>
+  <p *ngIf="error()" class="empty-message">Could not load report data.</p>
 
   <ng-container *ngIf="!loading() && !error()">
 
     <!-- Report 1: Income vs. Expenses -->
-    <section class="card">
+    <section class="content-card">
       <h2>Income vs. Expenses</h2>
 
       <div class="summary">
@@ -42,7 +45,7 @@
               </td>
             </tr>
             <tr *ngIf="monthly().length === 0">
-              <td colspan="4" class="muted">No transactions yet.</td>
+              <td colspan="4" class="empty-message">No transactions yet.</td>
             </tr>
           </tbody>
         </table>
@@ -50,15 +53,15 @@
     </section>
 
     <!-- Report 2: Budget Variance -->
-    <section class="card">
+    <section class="content-card">
       <div class="section-head">
         <h2>Budget Variance</h2>
-        <mat-form-field appearance="outline">
-          <mat-label>Month</mat-label>
-          <input matInput type="month"
+        <div class="form-group month-field">
+          <label>Month</label>
+          <input type="month"
                  [ngModel]="selectedMonth()"
                  (ngModelChange)="selectedMonth.set($event)" />
-        </mat-form-field>
+        </div>
       </div>
 
       <div class="table-wrap">
@@ -79,7 +82,7 @@
               </td>
             </tr>
             <tr *ngIf="variance().length === 0">
-              <td colspan="5" class="muted">No budgets set for this month.</td>
+              <td colspan="5" class="empty-message">No budgets set for this month.</td>
             </tr>
           </tbody>
         </table>
@@ -87,7 +90,7 @@
     </section>
 
     <!-- Report 3: Savings Progress -->
-    <section class="card">
+    <section class="content-card">
       <h2>Savings Progress</h2>
 
       <div class="table-wrap">
@@ -103,11 +106,11 @@
               <td>{{ goal.deadline | date: 'mediumDate' }}</td>
               <td>
                 <mat-progress-bar mode="determinate" [value]="progress(goal) * 100"></mat-progress-bar>
-                <small>{{ progress(goal) | percent }}</small>
+                <small class="percentage">{{ progress(goal) | percent }}</small>
               </td>
             </tr>
             <tr *ngIf="goals().length === 0">
-              <td colspan="5" class="muted">No savings goals yet.</td>
+              <td colspan="5" class="empty-message">No savings goals yet.</td>
             </tr>
           </tbody>
         </table>
