@@ -1,4 +1,5 @@
-﻿import { inject } from '@angular/core';
+﻿
+import { inject } from '@angular/core';
 import { ChangeDetectorRef } from '@angular/core';
 
 import {
@@ -16,11 +17,13 @@ import Chart from 'chart.js/auto';
 
 import {
   Transaction,
-  Budget
+  Budget,
+  SavingsGoal
 } from '../../models/finance.models';
 
 import { TransactionService } from '../../services/transaction.service';
 import { BudgetService } from '../../services/budget.service';
+import { GoalService } from '../../services/goal.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -29,16 +32,19 @@ import { BudgetService } from '../../services/budget.service';
   styleUrl: './dashboard.css',
 })
 export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
+
   private cdr = inject(ChangeDetectorRef);
 
   constructor(
     private transactionService: TransactionService,
-    private budgetService: BudgetService
+    private budgetService: BudgetService,
+    private goalService: GoalService
   ) {}
 
   // Dashboard totals
   totalIncome = 0;
   totalExpenses = 0;
+  totalGoalSavings = 0;
 
   monthlyBudget = 0;
   totalSpent = 0;
@@ -68,6 +74,7 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
 
   private allTransactions: Transaction[] = [];
   private allBudgets: Budget[] = [];
+  private allGoals: SavingsGoal[] = [];
 
   isLoading = true;
   errorMessage = '';
@@ -88,8 +95,11 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
   ];
 
   // Active Balance
+  // Income - Expenses - Goal Savings
   get activeBalance(): number {
-    return this.totalIncome - this.totalExpenses;
+    return this.totalIncome
+      - this.totalExpenses
+      - this.totalGoalSavings;
   }
 
   // Remaining Budget
@@ -140,7 +150,7 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
     return `${year}-${month}`;
   }
 
-  // Load Transactions and Budgets Independently
+  // Load Transactions, Budgets and Goals
   loadDashboardData(): void {
 
     this.isLoading = true;
@@ -162,10 +172,8 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
             transactions.length
           );
 
-          // Calculate dashboard as soon as transactions arrive
           this.calculateDashboardData();
 
-          // Active Balance can now display its real value
           this.isLoading = false;
           this.cdr.detectChanges();
         },
@@ -202,8 +210,8 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
             budgets.length
           );
 
-          // Update budget calculations when budgets arrive
           this.calculateDashboardData();
+          this.cdr.detectChanges();
         },
 
         error: error => {
@@ -215,6 +223,44 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
 
           this.errorMessage =
             'Could not load budgets. Please check your connection.';
+
+          this.cdr.detectChanges();
+        }
+
+      });
+
+    // Load Savings Goals
+    this.goalService.getGoals()
+      .pipe(
+        timeout(20000)
+      )
+      .subscribe({
+
+        next: goals => {
+
+          this.allGoals = goals;
+
+          // Calculate total saved amount in all goals
+          this.totalGoalSavings = this.allGoals.reduce(
+            (total, goal) =>
+              total + Number(goal.currentAmount || 0),
+            0
+          );
+
+          console.log(
+            'Total Goal Savings:',
+            this.totalGoalSavings
+          );
+
+          this.cdr.detectChanges();
+        },
+
+        error: error => {
+
+          console.error(
+            'Goals loading error:',
+            error
+          );
 
         }
 
@@ -235,13 +281,14 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
       transaction => transaction.type === 'expense'
     );
 
-    // Active Balance: All-Time Income - All-Time Expenses
+    // Calculate Total Income
     this.totalIncome = incomes.reduce(
       (total, transaction) =>
         total + Number(transaction.amount || 0),
       0
     );
 
+    // Calculate Total Expenses
     this.totalExpenses = expenses.reduce(
       (total, transaction) =>
         total + Number(transaction.amount || 0),
@@ -465,5 +512,3 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
   }
 
 }
-
-
